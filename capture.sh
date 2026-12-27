@@ -30,7 +30,17 @@ fi
 [ -d "$SDK/emulator" ] || { echo "No Android SDK with the emulator. Install it in Android Studio or set ANDROID_HOME"; exit 2; }
 export ANDROID_HOME=$SDK
 SERIAL=emulator-$PORT
-adb() { "$SDK/platform-tools/adb" -s "$SERIAL" "$@"; }
+# With several emulators at once adb sometimes cannot reach its own server. The command did not run then, so it is repeated.
+adb() {
+  local try code errors
+  for try in 1 2 3 4 5; do
+    code=0
+    { errors=$("$SDK/platform-tools/adb" -s "$SERIAL" "$@" 2>&1 >&3 3>&-) || code=$?; } 3>&1
+    case $errors in *"cannot connect to daemon"*) sleep 3 ;; *) break ;; esac
+  done
+  [ -z "$errors" ] || echo "$errors" >&2
+  return $code
+}
 if adb get-state >/dev/null 2>&1; then echo "Port $PORT is taken by another emulator, set PORT"; exit 2; fi
 
 # The newest system image on this computer for its processor.
@@ -93,6 +103,15 @@ adb install -r "$APK" >/dev/null
 
 # No animations to wait for.
 for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
+# The cutout and the round corners of a real Pixel. Without them the clock stands where a device frame cuts it off.
+# Older system images do not have this profile: the captures are then as on a plain screen.
+if [ "$DEVICE" = phone ]; then
+  for part in android.internal android.systemui; do
+    adb shell cmd overlay enable --user 0 com.$part.emulation.pixel_9_pro >/dev/null 2>&1 || true
+  done
+  sleep 3
+fi
+
 # The real connections show through the demo mode of the status bar, so they are turned off.
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable

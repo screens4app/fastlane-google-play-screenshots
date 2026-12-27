@@ -2,9 +2,9 @@
 
 A working sample: a small Jetpack Compose app and two scripts that take its Google Play screenshots in the Android Emulator, in four languages, and upload them to the store listing with `fastlane supply`. In between, an AI agent designs the set over MCP. Works for phones and for 7" and 10" tablets, on macOS, Linux and Windows.
 
-![Captures of the sample app in English, German, Russian and Japanese, taken by capture.sh](docs/google-play-screenshots.webp)
+![Google Play screenshots of the sample app: four screens with headlines, a Pixel frame and a gradient background](docs/google-play-screenshots.webp)
 
-*What `capture.sh` makes: the same app in four languages, with a clean status bar.*
+*The finished set: captured by `capture.sh`, designed by an AI agent in screens4app.*
 
 | Step | Tool | Needs |
 |---|---|---|
@@ -41,6 +41,8 @@ You need Android Studio with the emulator and one system image of Android 13 or 
 | 7" tablet | `DEVICE=tablet-7 ./capture.sh` | 1200 × 1920 |
 | 10" tablet | `DEVICE=tablet-10 ./capture.sh` | 1848 × 2960 |
 
+![Raw captures of the sample app in English, German, Russian and Japanese, taken by capture.sh](docs/emulator-captures.webp)
+
 To take all three at once, give each run a port of its own, an even number:
 
 ```
@@ -54,10 +56,11 @@ These are pictures for a device frame. They have an alpha channel, as every `adb
 
 ### A clean status bar in the emulator
 
-Android has a demo mode for the status bar, controlled with `adb shell am broadcast -a com.android.systemui.demo`. On Android 16 we ran into two things, and the script works around both:
+Android has a demo mode for the status bar, controlled with `adb shell am broadcast -a com.android.systemui.demo`. On Android 16 we ran into three things, and the script works around them:
 
 - Right after the start the system can miss `sysui_demo_allowed`, and the commands do nothing. The script repeats the setting until the system reports it.
 - `network -e wifi show` sometimes draws the Wi-Fi icon twice. The script hides the icon, so that all captures look the same.
+- An emulator without a skin has a plain rectangular screen, and the round corner of a device frame cuts the clock off. For the phone the script turns on the Pixel 9 Pro profile of the system image (`cmd overlay enable`), which moves the status bar to its place on a real Pixel. Older system images do not have it.
 
 ### Use it with your own app
 
@@ -86,7 +89,9 @@ Then start the agent in this folder and give it the task:
 
 > The folder out/phone has captures of an Android app, a sleep tracker: four screens (night, week, score, bedtime) in en, ru, de and ja. Make a new Google Play project in screens4app, 1080 × 1920, source language en. Put a short headline and a Pixel 11 Pro with the capture on each screen. Add the other languages: translate the headlines and use the captures of that language. Look at the preview of every language, then export and save the archive as out/phone.zip.
 
-The project stays in the editor, where you can change it by hand. Have the translated headlines read by someone who knows the language.
+![The first screenshot in English, German, Russian and Japanese](docs/google-play-screenshots-languages.webp)
+
+The set on this page was made over MCP from the captures of this sample. The project stays in the editor, where you can change it by hand. Have the translated headlines read by someone who knows the language.
 
 New accounts export every language for three months. After that the Free plan exports the source language only, see [pricing](https://screens4app.com/pricing).
 
