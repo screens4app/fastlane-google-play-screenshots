@@ -104,19 +104,15 @@ for _ in $(seq 20); do
   adb shell dumpsys activity service com.android.systemui/.SystemUIService DemoModeController 2>/dev/null | grep isDemoModeAllowed=true >/dev/null && break
 done
 demo() { echo "am broadcast -a com.android.systemui.demo -e command $* >/dev/null"; }
-# 9:41, Wi-Fi, a full battery, no notifications.
+# 9:41, a full battery, no notifications. No Wi-Fi icon: Android 16 sometimes draws it twice.
 STATUS_BAR=$(
   demo enter
   demo clock -e hhmm 0941
   demo battery -e level 100 -e plugged false
   demo network -e airplane hide
-  demo network -e wifi show -e level 4 -e fully true
+  demo network -e wifi hide
   demo notifications -e visible false
 )
-# Android 16 draws the Wi-Fi icon twice the first time and once after that.
-adb shell "$STATUS_BAR"
-adb shell "$(demo exit)"
-sleep 1
 
 for language in $LANGUAGES; do
   code=${language%%:*}

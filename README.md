@@ -31,7 +31,7 @@ You need Android Studio with the emulator and one system image of Android 13 or 
 
 ## 1. Capture screenshots in the Android Emulator
 
-`capture.sh` starts an emulator of its own, builds the app, sets the status bar to 9:41 with Wi-Fi and a full battery, takes four screens in every language and deletes the emulator. The emulators you made in Android Studio are not touched.
+`capture.sh` starts an emulator of its own, builds the app, sets the status bar to 9:41 with a full battery, takes four screens in every language and deletes the emulator. The emulators you made in Android Studio are not touched.
 
 `DEVICE` chooses the device:
 
@@ -57,7 +57,7 @@ These are pictures for a device frame. They have an alpha channel, as every `adb
 Android has a demo mode for the status bar, controlled with `adb shell am broadcast -a com.android.systemui.demo`. On Android 16 we ran into two things, and the script works around both:
 
 - Right after the start the system can miss `sysui_demo_allowed`, and the commands do nothing. The script repeats the setting until the system reports it.
-- The Wi-Fi icon is drawn twice the first time. After leaving the demo mode and entering it again there is one.
+- `network -e wifi show` sometimes draws the Wi-Fi icon twice. The script hides the icon, so that all captures look the same.
 
 ### Use it with your own app
 
