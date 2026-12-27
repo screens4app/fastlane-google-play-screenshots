@@ -144,7 +144,7 @@ Files that are in the store already are not sent again. When fastlane is done, [
 
 ## Without fastlane: Gradle Play Publisher
 
-[Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that uploads the listing with `./gradlew publishListing`. It fits if only Android developers publish the app and everything is in Gradle already. It reads the pictures from the app module, from other folders:
+[Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that uploads the listing with `./gradlew publishListing`. It fits if only Android developers publish the app and everything is in Gradle already. It reads the pictures from the app module, from other folders. The same sample with this plugin: [gradle-play-publisher-screenshots](https://github.com/screens4app/gradle-play-publisher-screenshots).
 
 | fastlane, `fastlane/metadata/android` | Gradle Play Publisher, `src/main/play/listings` |
 |---|---|
