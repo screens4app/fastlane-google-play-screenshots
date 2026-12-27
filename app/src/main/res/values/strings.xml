@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name" translatable="false">Sleep Tracker</string>
+    <string name="screen_night">Last night</string>
+    <string name="screen_week">Your week</string>
+    <string name="screen_score">Sleep score</string>
+    <string name="screen_bedtime">Bedtime</string>
+    <string name="deep_sleep">Deep sleep</string>
+    <string name="light_sleep">Light sleep</string>
+    <string name="awake">Awake</string>
+    <string name="average">Average</string>
+    <string name="up_this_week">Up 6 this week</string>
+    <string name="remind_me">Remind me 30 minutes before</string>
+    <string name="wind_down">Wind down</string>
+    <string name="start_now">Start now</string>
+</resources>

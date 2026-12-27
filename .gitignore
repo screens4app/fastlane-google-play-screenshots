@@ -1,0 +1,15 @@
+out/
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+.DS_Store
+
+# Keys never belong here
+*key*.json
+*service-account*.json
+*.jks
+*.keystore
+.env*
